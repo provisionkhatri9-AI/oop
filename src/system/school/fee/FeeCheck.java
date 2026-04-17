@@ -4,9 +4,12 @@ import system.school.student.Student;
 
 public class FeeCheck {
 
-    public int processFee(String grade, int scholorship){
+    public int processFee(String grade, int scholarship, double feeDecreased){
 
-        int baseFee;
+        double baseFee;
+
+
+
         switch (grade.toLowerCase()){
             case "nursery" :
                 baseFee = 100;
@@ -26,9 +29,12 @@ public class FeeCheck {
             default : return -1;
         }
 
-        int finalValue = baseFee -(baseFee * scholorship / 100);
 
-        return finalValue;
+
+        double finalValue = baseFee -(baseFee * scholarship / 100) - feeDecreased;
+
+
+        return (int)finalValue;
     }
 
 

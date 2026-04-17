@@ -9,6 +9,10 @@ public class ManagementSystem {
     public static void main(String[] args){
 
         Scanner sc = new Scanner(System.in);
+
+        School school = new School();
+
+
         System.out.print("Full Name : ");
         String name = sc.nextLine();
 
@@ -32,12 +36,23 @@ public class ManagementSystem {
         System.out.print("English");
         double english = sc.nextDouble();
 
+        double total = math + science + english;
+        if(total>= 280){
+            System.out.println("full scholarship");
+
+        }
+
+
+        System.out.print("Initial payment");
+        int feeDecreased = sc.nextInt();
+        sc.nextLine();
 
 
 
 
-        School school = new School();
-        school.manageStudent(name,age,grade,location,math,science,english);
+
+
+        school.manageStudent(name,age,grade,location,math,science,english,feeDecreased);
 
     }
 }
